@@ -7,6 +7,73 @@
   --radius: 16px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
+
+.light {
+  --bg: #f8f9fa;
+  --card: #ffffff;
+  --text: #212529;
+  --muted: #6c757d;
+  --accent: #007bff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.light body {
+  background: linear-gradient(160deg, #e9ecef 0%, #f8f9fa 60%);
+}
+
+.light .site-header {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light .logo {
+  color: #007bff;
+}
+
+.light .nav-links a {
+  color: var(--text);
+}
+
+.light .nav-links a:hover {
+  background: rgba(0, 123, 255, 0.1);
+}
+
+.light .card {
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light .project {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #f8f9fa;
+}
+
+.light input, .light textarea {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #212529;
+}
+
+.light input:focus, .light textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.light .project a {
+  color: #007bff;
+}
+
+.light .footer {
+  color: var(--muted);
+}
+
+.light .nav-links {
+  background: rgba(255, 255, 255, 0.97);
+}
+
+.light .nav-toggle {
+  color: var(--text);
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: Inter, 'Segoe UI', Roboto, sans-serif;
