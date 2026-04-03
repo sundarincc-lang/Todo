@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <style>
+    :root {
+      --bg: #101022;
+      --card: #151b35;
+      --text: #e6e8ff;
+      --muted: #a9b1d0;
+      --accent: #7c97ff;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(160deg, #0e163b 0%, #101022 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(15, 19, 49, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #d4e1ff; text-decoration: none; letter-spacing: 0.03em; }
+    .nav-links { list-style: none; display: flex; gap: 1rem; }
+    .nav-links a { color: var(--text); text-decoration: none; padding: 0.45rem 0.6rem; border-radius: 8px; transition: background .2s; }
+    .nav-links a:hover { background: rgba(124, 151, 255, 0.2); }
+    .nav-toggle { display: none; background: transparent; border: none; font-size: 1.5rem; color: var(--text); cursor: pointer; }
+    .hero { min-height: calc(100vh - 80px); display: grid; place-items: center; text-align: center; padding: 4rem 1rem; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin-bottom: 0.6rem; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); max-width: 520px; margin: 0 auto 1.5rem; }
+    .btn { display: inline-block; text-decoration: none; color: #fff; background: linear-gradient(90deg, #7c97ff, #98d0ff); border-radius: 10px; padding: 0.7rem 1.4rem; border: 0; cursor: pointer; font-weight: 600; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(124,151,255,.34); }
+    main { max-width: 1080px; margin: 0 auto; padding: 1rem 1.2rem 2.5rem; }
+    .card { background: rgba(20, 29, 66, 0.85); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); margin-bottom: 1.2rem; padding: 1.5rem; box-shadow: var(--shadow); }
+    .card h2 { margin-bottom: 0.85rem; font-size: 1.45rem; }
+    .grid { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .projects { margin-top: 0.6rem; }
+    .project { border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 1rem; background: rgba(13,18,45,.6); }
+    .project h3 { margin-bottom: 0.4rem; }
+    .project p { color: var(--muted); margin-bottom: 0.6rem; }
+    .project a { color: #9eceff; text-decoration: none; font-weight: 600; }
+    label { display: block; margin: 0.9rem 0 0.4rem; color: var(--muted); }
+    input, textarea { width: 100%; background: #0f173a; border: 1px solid rgba(160,174,255,0.15); border-radius: 8px; color: #e7ebff; padding: 0.72rem; outline: none; }
+    input:focus, textarea:focus { border-color: #7c97ff; box-shadow: 0 0 0 2px rgba(124,151,255,.2); }
+    .footer { text-align: center; padding: 1rem 0.9rem; color: var(--muted); }
+    @media (max-width: 768px) {
+      .nav-links { position: fixed; top: 64px; right: 0; width: 240px; height: calc(100vh - 64px); background: rgba(16, 22, 54, 0.97); transform: translateX(100%); transition: transform .3s; flex-direction: column; align-items: start; padding: 1rem; gap: 1rem; }
+      .nav-links.open { transform: translateX(0); }
+      .nav-toggle { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="logo" href="#">MyName</a>
+      <button class="nav-toggle" aria-label="toggle menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <h1>Hello, I’m <span>MyName</span></h1>
+        <p>Web Developer • UI/UX Enthusiast • Problem Solver</p>
+        <a class="btn" href="#projects">View Work</a>
+      </div>
+    </section>
+
+    <section id="about" class="card">
+      <h2>About Me</h2>
+      <p>I build responsive websites and clean interfaces with modern HTML, CSS, and JavaScript. I enjoy solving problems and crafting user-centric products.</p>
+    </section>
+
+    <section id="skills" class="card">
+      <h2>Skills</h2>
+      <ul class="grid">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>Node.js</li>
+        <li>Git</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="card">
+      <h2>Projects</h2>
+      <div class="grid projects">
+        <article class="project">
+          <h3>Portfolio Website</h3>
+          <p>A modern single-page site with animations, responsive design, and project showcase.</p>
+          <a href="#" target="_blank">Live</a>
+        </article>
+        <article class="project">
+          <h3>Task Manager</h3>
+          <p>CRUD app with localStorage, filtering, and status tracking.</p>
+          <a href="#" target="_blank">Repo</a>
+        </article>
+        <article class="project">
+          <h3>Blog Platform</h3>
+          <p>MERN stack blog with auth, posts, and commenting.</p>
+          <a href="#" target="_blank">Demo</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Contact</h2>
+      <form id="contact-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" required />
+        <label for="email">Email</label>
+        <input type="email" id="email" required />
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" required></textarea>
+        <button class="btn" type="submit">Send</button>
+      </form>
+      <p id="status"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> MyName — Built with HTML/CSS/JS</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleButton = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      const yearEl = document.getElementById('year');
+      const status = document.getElementById('status');
+      const form = document.getElementById('contact-form');
+
+      yearEl.textContent = new Date().getFullYear();
+
+      toggleButton.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        status.textContent = 'Thanks! Your message has been sent (simulated).';
+        status.style.color = '#7cff98';
+        setTimeout(() => {
+          status.textContent = '';
+          form.reset();
+        }, 2500);
+      });
+
+      document.querySelectorAll('.nav-links a').forEach((link) => {
+        link.addEventListener('click', () => navLinks.classList.remove('open'));
+      });
+    });
+  </script>
+</body>
+</html>
+EOF
