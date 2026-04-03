@@ -85,6 +85,11 @@
   </main>
 
   <footer class="footer">
+    <div class="social-links">
+      <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub">GitHub</a>
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn">LinkedIn</a>
+      <a href="mailto:your.email@example.com" aria-label="Email">Email</a>
+    </div>
     <p>© <span id="year"></span> MyName — Built with HTML/CSS/JS</p>
   </footer>
 
@@ -95,11 +100,17 @@
       const yearEl = document.getElementById('year');
       const status = document.getElementById('status');
       const form = document.getElementById('contact-form');
+      const themeToggle = document.getElementById('theme-toggle');
 
       yearEl.textContent = new Date().getFullYear();
 
       toggleButton.addEventListener('click', () => {
         navLinks.classList.toggle('open');
+      });
+
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        themeToggle.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
       });
 
       form.addEventListener('submit', (e) => {
